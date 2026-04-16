@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi em...</title>
+    <style>
+        /* CSS để căn giữa toàn bộ nội dung ra giữa màn hình */
+        body {
+            display: flex;
+            /* Dùng Flexbox để dàn trang */
+            flex-direction: column;
+            justify-content: center;
+            /* Căn giữa theo chiều dọc */
+            align-items: center;
+            /* Căn giữa theo chiều ngang */
+            height: 100vh;
+            /* Chiều cao bằng 100% màn hình */
+            margin: 0;
+            background-color: #ffe6e6;
+            /* Màu nền hồng nhạt dễ thương */
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            /* Ngăn chặn cuộn trang khi nút quá to */
+        }
+
+        h1 {
+            color: #ff4d4d;
+            font-size: 40px;
+            text-align: center;
+            /* Căn giữa chữ */
+            padding: 0 20px;
+            /* Thêm khoảng cách 2 bên lề để chữ không chạm sát mép màn hình */
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            /* Khoảng cách giữa 2 nút */
+            align-items: center;
+            /* Đảm bảo 2 nút cùng nằm trên 1 đường ngang */
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            /* Hiệu ứng phình to mượt mà hơn */
+        }
+
+        #btnYes {
+            background-color: #ff4d4d;
+            color: white;
+            font-weight: bold;
+        }
+
+        #btnNo {
+            background-color: #cccccc;
+            color: black;
+        }
+
+        /* Hiệu ứng bong bóng trái tim */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff1a1a;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tự động thu nhỏ chữ tiêu đề trên các màn hình điện thoại (chiều rộng nhỏ hơn 600px) */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="tieuDe">Làm Người Yêu Anh Nha?</h1>
+
+    <div class="buttons" id="khuVucNut">
+        <button id="btnYes" onclick="dongY()">Đồng ý</button>
+        <button id="btnNo" onclick="tuChoi()">Không</button>
+    </div>
+
+    <script>
+        // Kích thước chữ ban đầu của nút Đồng ý
+        let kichThuocHienTai = 18;
+
+        function tuChoi() {
+            // Mỗi lần bấm "Không", kích thước nút "Đồng ý" sẽ cộng thêm 30px
+            kichThuocHienTai += 30;
+
+            let nutDongY = document.getElementById("btnYes");
+
+            // Cập nhật lại font-size cho nút
+            nutDongY.style.fontSize = kichThuocHienTai + "px";
+
+            // Tăng cả khoảng cách padding để nút bự ra tương xứng
+            nutDongY.style.padding = (kichThuocHienTai / 2) + "px " + kichThuocHienTai + "px";
+        }
+
+        function dongY() {
+            // Xóa nội dung hiện tại
+            document.body.innerHTML = "";
+
+            // Tạo trái tim liên tục mỗi 100ms
+            let heartInterval = setInterval(() => {
+                let heart = document.createElement("div");
+                heart.innerHTML = "❤";
+                heart.className = "heart";
+                heart.style.left = Math.random() * 100 + "vw"; // Vị trí ngang ngẫu nhiên
+                heart.style.animationDuration = (Math.random() * 2 + 2) + "s"; // Thời gian bay ngẫu nhiên từ 2 đến 4 giây
+                heart.style.fontSize = (Math.random() * 30 + 20) + "px"; // Kích thước ngẫu nhiên
+                document.body.appendChild(heart);
+            }, 100);
+
+            // Sau 3.5 giây, dừng tạo trái tim và hiện dòng chữ cuối cùng
+            setTimeout(() => {
+                clearInterval(heartInterval);
+                // Ghi đè toàn bộ nội dung để hiện thông điệp chính thức (đồng thời xóa các trái tim cũ)
+                document.body.innerHTML = "<h1 style='color: #ff1a1a; font-size: 10vw; text-align: center; padding: 0 20px;'>Anh Yêu Em ❤❤❤</h1>";
+            }, 3500);
+        }
+    </script>
+
+</body>
+
+</html>
