@@ -18,15 +18,33 @@
             height: 100vh;
             /* Chiều cao bằng 100% màn hình */
             margin: 0;
-            background-color: #ffe6e6;
-            /* Màu nền hồng nhạt dễ thương */
+            /* Màu nền gradient động sặc sỡ */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #ffdde1);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
             font-family: Arial, sans-serif;
             overflow: hidden;
             /* Ngăn chặn cuộn trang khi nút quá to */
         }
 
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
         h1 {
-            color: #ff4d4d;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2), 0 0 15px #ff4d4d;
+            /* Hiệu ứng chữ phát sáng */
             font-size: 40px;
             text-align: center;
             /* Căn giữa chữ */
@@ -56,6 +74,22 @@
             background-color: #ff4d4d;
             color: white;
             font-weight: bold;
+            animation: pulseBtn 1.5s infinite;
+            /* Hiệu ứng nhịp đập cho nút */
+        }
+
+        @keyframes pulseBtn {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 77, 77, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+            }
         }
 
         #btnNo {
@@ -67,7 +101,8 @@
         .heart {
             position: absolute;
             bottom: -50px;
-            color: #ff1a1a;
+            filter: drop-shadow(0 0 5px currentColor);
+            /* Viền sáng ăn theo màu trái tim */
             animation: floatUp linear forwards;
         }
 
@@ -104,6 +139,16 @@
     <script>
         // Kích thước chữ ban đầu của nút Đồng ý
         let kichThuocHienTai = 18;
+        let soLanTuChoi = 0;
+        const tinNhanNanNi = [
+            "Sao lại không? :((",
+            "Suy nghĩ lại đi màaa",
+            "Anh biết em cũng thích anh mà",
+            "Đồng ý đi, anh dắt đi ăn trà sữa",
+            "Nhaaaaaa, please!",
+            "Em không đồng ý là anh khóc đó T.T",
+            "Bấm vào nút to hơn bên cạnh kìa :>"
+        ];
 
         function tuChoi() {
             // Mỗi lần bấm "Không", kích thước nút "Đồng ý" sẽ cộng thêm 30px
@@ -116,11 +161,19 @@
 
             // Tăng cả khoảng cách padding để nút bự ra tương xứng
             nutDongY.style.padding = (kichThuocHienTai / 2) + "px " + kichThuocHienTai + "px";
+
+            // Thay đổi tiêu đề để năn nỉ
+            let tieuDe = document.getElementById("tieuDe");
+            tieuDe.innerHTML = tinNhanNanNi[soLanTuChoi % tinNhanNanNi.length];
+            soLanTuChoi++;
         }
 
         function dongY() {
             // Xóa nội dung hiện tại
             document.body.innerHTML = "";
+
+            // Mảng màu sắc sặc sỡ cho trái tim
+            const mangMau = ["#ff1a1a", "#ff99cc", "#cc66ff", "#ffcc00", "#00ccff", "#33cc33", "#ff0066"];
 
             // Tạo trái tim liên tục mỗi 100ms
             let heartInterval = setInterval(() => {
@@ -130,6 +183,7 @@
                 heart.style.left = Math.random() * 100 + "vw"; // Vị trí ngang ngẫu nhiên
                 heart.style.animationDuration = (Math.random() * 2 + 2) + "s"; // Thời gian bay ngẫu nhiên từ 2 đến 4 giây
                 heart.style.fontSize = (Math.random() * 30 + 20) + "px"; // Kích thước ngẫu nhiên
+                heart.style.color = mangMau[Math.floor(Math.random() * mangMau.length)]; // Màu ngẫu nhiên
                 document.body.appendChild(heart);
             }, 100);
 
@@ -137,7 +191,7 @@
             setTimeout(() => {
                 clearInterval(heartInterval);
                 // Ghi đè toàn bộ nội dung để hiện thông điệp chính thức (đồng thời xóa các trái tim cũ)
-                document.body.innerHTML = "<h1 style='color: #ff1a1a; font-size: 10vw; text-align: center; padding: 0 20px;'>Anh Yêu Em ❤❤❤</h1>";
+                document.body.innerHTML = "<h1 style='color: #fff; text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 40px #ff007f; font-size: 10vw; text-align: center; padding: 0 20px;'>Anh Yêu Em ❤❤❤</h1>";
             }, 3500);
         }
     </script>
